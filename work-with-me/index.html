@@ -134,34 +134,9 @@ footer .big{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.02em;c
     <div class="seclabel">Request a Quote</div>
     <h2 class="sechead">Tell me about<br>the project.</h2>
     <p style="color:rgba(245,245,245,.7);margin-bottom:22px;font-size:15px">A few details and I will come back with a real answer, not a sales pitch.</p>
-    <form id="quoteForm" onsubmit="return sendQuote(event)">
-      <div class="row">
-        <div><label>Your name</label><input name="name" required></div>
-        <div><label>Business</label><input name="business"></div>
-      </div>
-      <div class="row">
-        <div><label>Email</label><input type="email" name="email" required></div>
-        <div><label>Phone (optional)</label><input name="phone"></div>
-      </div>
-      <div><label>What do you need?</label>
-        <select name="service">
-          <option>Brand photography and content</option>
-          <option>Drone and aerial</option>
-          <option>Social content and reels</option>
-          <option>Done for you content</option>
-          <option>Real estate or property media</option>
-          <option>Not sure yet</option>
-        </select></div>
-      <div class="row">
-        <div><label>Timeline</label>
-          <select name="timeline"><option>As soon as possible</option><option>In the next few weeks</option><option>Just exploring</option></select></div>
-        <div><label>Budget range</label>
-          <select name="budget"><option>Under $500</option><option>$500 to $1,500</option><option>$1,500 to $5,000</option><option>$5,000+</option><option>Not sure yet</option></select></div>
-      </div>
-      <div><label>Tell me about it</label><textarea name="message" placeholder="What are you shooting, launching, or trying to fix?"></textarea></div>
-      <button class="btn block" type="submit">Send My Request</button>
-      <div class="note">This opens your email pre filled to immersivedigital.wy@gmail.com. To collect these automatically instead, paste a Tally or Formspree embed where marked in the file.</div>
-    </form>
+    <div class="tally-wrap" style="min-height:420px">
+      <iframe data-tally-src="https://tally.so/embed/KYAyR8?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="420" frameborder="0" marginheight="0" marginwidth="0" title="Request a Quote"></iframe>
+    </div>
   </section>
 
   <footer>
@@ -172,13 +147,11 @@ footer .big{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:.02em;c
     Laramie, Wyoming &middot; 41.31&deg;N 105.59&deg;W
   </footer>
 </div>
+<script src="https://tally.so/widgets/embed.js" async></script>
 <script>
-function sendQuote(e){
-  e.preventDefault();
-  var f=e.target;
-  var b="Name: "+f.name.value+"%0D%0ABusiness: "+f.business.value+"%0D%0AEmail: "+f.email.value+"%0D%0APhone: "+f.phone.value+"%0D%0AService: "+f.service.value+"%0D%0ATimeline: "+f.timeline.value+"%0D%0ABudget: "+f.budget.value+"%0D%0A%0D%0A"+f.message.value;
-  window.location.href="mailto:immersivedigital.wy@gmail.com?subject=Quote%20request%20from%20"+encodeURIComponent(f.name.value)+"&body="+b;
-  return false;
-}
+window.addEventListener("load",function(){
+  if(typeof Tally!=="undefined"){Tally.loadEmbeds();}
+  else{document.querySelectorAll("iframe[data-tally-src]").forEach(function(f){if(!f.getAttribute("src"))f.setAttribute("src",f.getAttribute("data-tally-src"));});}
+});
 </script>
 </body></html>
