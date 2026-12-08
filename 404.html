@@ -34,7 +34,7 @@
 <script type="text/babel" src="PageCookies.jsx"></script>
 <script type="text/babel" src="App.jsx"></script>
 
-<!-- ===== Cookie consent + gated Metricool analytics ===== -->
+<!-- ===== Cookie consent + gated Metricool + Google Analytics ===== -->
 <style>
 #idc-consent{position:fixed;left:24px;right:24px;bottom:24px;z-index:9999;max-width:560px;margin:0 auto;
 background:#0A0A0A;color:#FFFFFF;border:1px solid #3D3D3D;border-radius:12px;
@@ -64,6 +64,7 @@ border-radius:6px;padding:10px 22px;border:1px solid #3D3D3D;transition:backgrou
 <script>
 (function(){
 var KEY = "idc-consent";
+var GA_ID = "G-X23GQYWES2";
 var banner = document.getElementById("idc-consent");
 function loadTracker(){
 var s = document.createElement("script");
@@ -73,7 +74,29 @@ s.onload = s.onreadystatechange = function(){
 if (window.beTracker) beTracker.t({ hash: "ec4347fd478601641fb8d9c769aca2" });
 };
 document.getElementsByTagName("head")[0].appendChild(s);
+loadGA();
 }
+function loadGA(){
+if (window.__idcGaLoaded) return;
+window.__idcGaLoaded = true;
+window.dataLayer = window.dataLayer || [];
+window.gtag = function(){ window.dataLayer.push(arguments); };
+window.gtag("js", new Date());
+window.gtag("config", GA_ID);
+var g = document.createElement("script");
+g.async = true;
+g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+document.getElementsByTagName("head")[0].appendChild(g);
+}
+// Lead signals: email and phone link clicks. Only fires after consent.
+document.addEventListener("click", function(e){
+if (typeof window.gtag !== "function") return;
+var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+if (!a) return;
+var href = a.getAttribute("href") || "";
+if (href.indexOf("mailto:") === 0) window.gtag("event", "contact_email_click");
+else if (href.indexOf("tel:") === 0) window.gtag("event", "contact_phone_click");
+});
 function hide(){ banner.classList.remove("show"); }
 try {
 var choice = localStorage.getItem(KEY);

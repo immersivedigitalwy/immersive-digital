@@ -2,7 +2,7 @@
 // Cookie Policy page.
 // Body copy generated with Termly's Cookie Consent Manager and supplied by the site owner.
 function PageCookies({ onNavigate }) {
-const UPDATED = "June 3, 2026";
+const UPDATED = "December 8, 2026";
 return (
 <main data-screen-label="Cookies">
 <section className="page-hero">
@@ -45,8 +45,8 @@ interactive content.
 We use first- and third-party cookies for several reasons. Some are required for
 technical reasons for our site to operate (&ldquo;essential&rdquo; or
 &ldquo;strictly necessary&rdquo; cookies). Others let us understand how visitors
-use the site so we can improve it. On this site, analytics cookies (Metricool)
-are non-essential and load only after you accept them.
+use the site so we can improve it. On this site, analytics cookies (Metricool and
+Google Analytics) are non-essential and load only after you accept them.
 </LegalSection>
 
 <LegalSection n="03" title="How can I control cookies?">

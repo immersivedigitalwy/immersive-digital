@@ -75,7 +75,7 @@ with business partners to offer you certain products, services, or promotions.
 <LegalSection n="05" title="Cookies & tracking technologies">
 We may use cookies and similar tracking technologies (like web beacons and
 pixels) to gather information when you interact with our Services. This site uses
-a cookie-consent banner: analytics cookies (Metricool) load only after you click
+a cookie-consent banner: analytics cookies (Metricool and Google Analytics) load only after you click
 &ldquo;Accept.&rdquo; If you decline, no analytics cookies are set. You can change your
 choice by clearing this site&rsquo;s data in your browser.
 </LegalSection>
